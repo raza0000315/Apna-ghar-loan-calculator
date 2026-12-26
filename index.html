@@ -93,8 +93,18 @@
     .summary-card { min-height: 104px; padding: 17px 18px; }
     .summary-label { margin: 0; color: var(--muted); font-size: .81rem; font-weight: 650; }
     .summary-value { margin: 9px 0 0; color: #12392c; font-size: clamp(1.25rem, 5vw, 1.7rem); font-weight: 780; letter-spacing: -.035em; overflow-wrap: anywhere; }
+    .summary-hero { color: #fff; background: linear-gradient(135deg, #065f46, #047857); }
+    .summary-hero .summary-label { color: #d1fae5; text-transform: uppercase; letter-spacing: .04em; }
+    .summary-hero .summary-value { font-size: 1.75rem; color: #fff; }
+    .summary-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .summary-stats .summary-card { min-width: 0; background: #f8fbf9; padding: 14px; }
+    .summary-stats .summary-label { font-size: .75rem; }
+    .summary-stats .summary-value { font-size: clamp(1rem, 4vw, 1.35rem); }
     .chart-panel { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 14px; padding: 18px; }
     .chart-title { width: 100%; margin: 0; color: #253a31; font-size: .96rem; font-weight: 730; }
+    .split-bar { display: flex; width: 100%; height: 13px; overflow: hidden; border-radius: 999px; background: #edf2ef; }
+    .split-bar-principal { width: 0; background: var(--green); transition: width .2s ease; }
+    .split-bar-rent { width: 0; background: #79c7a3; transition: width .2s ease; }
     .donut { width: 156px; height: 156px; flex: 0 0 auto; }
     .donut-track, .donut-rent, .donut-principal { fill: none; stroke-width: 17; }
     .donut-track { stroke: #edf2ef; }
@@ -128,8 +138,8 @@
     @media (min-width: 560px) {
       .app { padding-top: 42px; }
       .card { padding: 24px; }
-      .summary { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-      .summary-card { padding: 17px 15px; }
+      .summary { grid-template-columns: 1fr; }
+      .summary-stats .summary-card { padding: 17px 15px; }
       .chart-panel { flex-direction: row; justify-content: center; gap: 28px; padding: 22px 28px; }
       .chart-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
       .legend { width: min(100%, 310px); }
@@ -210,22 +220,28 @@
     </section>
 
     <section class="summary" aria-label="Calculation summary">
-      <article class="summary-card">
+      <article class="summary-card summary-hero">
         <p class="summary-label">Monthly Installment (PKR)</p>
         <p class="summary-value" id="monthly-installment">—</p>
       </article>
-      <article class="summary-card">
-        <p class="summary-label">Total Rent / Profit (PKR)</p>
-        <p class="summary-value" id="total-rent">—</p>
-      </article>
-      <article class="summary-card">
-        <p class="summary-label">Total Payable (Loan + Total Rent)</p>
-        <p class="summary-value" id="total-payable">—</p>
-      </article>
+      <div class="summary-stats">
+        <article class="summary-card">
+          <p class="summary-label">Total Rent / Profit (PKR)</p>
+          <p class="summary-value" id="total-rent">—</p>
+        </article>
+        <article class="summary-card">
+          <p class="summary-label">Total Payable (PKR)</p>
+          <p class="summary-value" id="total-payable">—</p>
+        </article>
+      </div>
     </section>
 
     <section class="chart-panel" aria-label="Principal and rent split">
       <h2 class="chart-title">Principal vs. Total Rent / Profit</h2>
+      <div class="split-bar" role="img" aria-label="Principal and rent share of total payable">
+        <span class="split-bar-principal" id="principal-bar"></span>
+        <span class="split-bar-rent" id="rent-bar"></span>
+      </div>
       <svg class="donut" viewBox="0 0 120 120" role="img" aria-labelledby="chart-description">
         <title id="chart-description">Principal and rent share of total payable</title>
           <circle class="donut-track" cx="60" cy="60" r="46"></circle>
@@ -250,7 +266,7 @@
     <section class="export-card" aria-label="Export schedule">
       <h2 class="export-title">Download Schedule</h2>
       <div class="export-actions">
-        <button class="btn btn-outline" id="open-pdf" type="button">Download PDF Schedule</button>
+        <button class="btn btn-outline" id="open-pdf" type="button">Download PDF</button>
         <button class="btn btn-outline" id="open-csv" type="button">Download CSV</button>
       </div>
     </section>
@@ -419,6 +435,8 @@
         const circumference = 2 * Math.PI * 46;
         const rentShare = totalPayable === 0 ? 0 : totalRent / totalPayable;
         const principalShare = totalPayable === 0 ? 1 : totalPrincipal / totalPayable;
+        document.getElementById("principal-bar").style.width = `${principalShare * 100}%`;
+        document.getElementById("rent-bar").style.width = `${rentShare * 100}%`;
         const rentArc = document.getElementById("rent-arc");
         rentArc.setAttribute("stroke-dasharray", `${circumference * rentShare} ${circumference}`);
         rentArc.setAttribute("stroke-dashoffset", "0");

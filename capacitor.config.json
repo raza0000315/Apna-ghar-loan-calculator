@@ -1,0 +1,8 @@
+{
+  "appId": "pk.akhuwat.apnagharcalculator",
+  "appName": "Apna Ghar Loan Calculator",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

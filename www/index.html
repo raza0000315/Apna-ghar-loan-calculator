@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#047857">
+  <meta name="description" content="Offline Apna Ghar Loan Calculator and amortization schedule.">
+  <link rel="icon" href="data:,">
+  <title>Apna Ghar Loan Calculator</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #14221d;
+      background: #f3f7f5;
+      --green: #047857;
+      --green-dark: #065f46;
+      --green-soft: #e6f4ee;
+      --mint: #79c7a3;
+      --muted: #607068;
+      --border: #dce7e1;
+      --card: #fff;
+      --green-pale: #e7f4ee;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; background: #f3f7f5; }
+    button, input { font: inherit; }
+    .splash {
+      position: fixed; inset: 0; z-index: 50; display: grid; place-items: center;
+      padding: 24px; color: #fff;
+      background: linear-gradient(160deg, #064e3b 0%, #047857 55%, #0f766e 100%);
+      transition: opacity .35s ease, visibility .35s ease;
+    }
+    .splash.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .splash-card {
+      width: min(100%, 420px); padding: 28px 24px; border: 1px solid rgb(255 255 255 / 22%);
+      border-radius: 22px; background: rgb(255 255 255 / 10%);
+      backdrop-filter: blur(10px); text-align: center;
+    }
+    .splash-tag {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: rgb(255 255 255 / 16%); font-size: .74rem; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase;
+    }
+    .splash-card h2 { margin: 14px 0 6px; font-size: 1.55rem; line-height: 1.15; }
+    .splash-meta { margin: 0 0 12px; color: #d1fae5; font-size: .9rem; line-height: 1.5; }
+    .splash-author { margin: 0 0 18px; padding: 10px 14px; border-radius: 14px; background: rgb(255 255 255 / 12%); font-size: .92rem; line-height: 1.45; }
+    .splash-author strong { display: block; color: #fff; font-size: 1rem; }
+    .splash-author span { color: #d1fae5; font-size: .84rem; }
+    .splash-btn { width: 100%; min-height: 44px; border: 0; border-radius: 12px; background: #fff; color: #064e3b; font-weight: 750; cursor: pointer; }
+    .app { width: min(100% - 32px, 760px); margin: 0 auto; padding: 30px 0 40px; }
+    .hero { margin-bottom: 22px; }
+    .eyebrow { margin: 0 0 7px; color: var(--green); font-size: .76rem; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; }
+    .hero h1 { margin: 0; color: #12392c; font-size: clamp(1.7rem, 7vw, 2.35rem); line-height: 1.12; letter-spacing: -.045em; }
+    .hero .subtitle { margin: 9px 0 0; color: var(--muted); font-size: .96rem; }
+    .card {
+      margin-bottom: 12px; padding: 20px; border: 1px solid var(--border);
+      border-radius: 18px; background: var(--card); box-shadow: 0 5px 22px rgb(18 57 44 / 5%);
+    }
+    .field { margin-bottom: 21px; }
+    .field:last-of-type { margin-bottom: 0; }
+    .field-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 9px; flex-wrap: wrap; }
+    label { color: #253a31; font-size: .9rem; font-weight: 700; }
+    .unit-group { display: inline-flex; align-items: center; gap: 8px; }
+    .rate-badge {
+      padding: 4px 10px; border: 1px solid #bfe0d1; border-radius: 999px;
+      background: var(--green-pale); color: var(--green-dark); font-size: .76rem; font-weight: 750;
+    }
+    .unit { color: var(--muted); font-size: .78rem; }
+    .numeric {
+      width: 100%; min-height: 48px; padding: 11px 13px; border: 1px solid #cbd9d1;
+      border-radius: 11px; outline: none; color: #18372b; background: #fff; font-size: 1rem; font-weight: 650;
+    }
+    .numeric:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgb(4 120 87 / 13%); }
+    input[type="range"] { display: block; width: 100%; height: 22px; margin: 10px 0 0; accent-color: var(--green); cursor: pointer; }
+    input[type="date"] { color-scheme: light; }
+    .limits { display: flex; justify-content: space-between; margin-top: 0; color: #748078; font-size: .72rem; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
+    .btn {
+      display: inline-flex; min-height: 47px; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 14px; border: 1px solid transparent; border-radius: 11px;
+      cursor: pointer; font-weight: 720; transition: transform .12s ease, background .12s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { color: #fff; background: var(--green); }
+    .btn-primary:hover { background: var(--green-dark); }
+    .btn-outline, .button-secondary { border-color: var(--border); color: var(--green-dark); background: #fff; }
+    .btn-outline:hover, .button-secondary:hover { background: #f4faf7; }
+    .status { display: none; margin: 13px 0 0; color: #a12e2e; font-size: .84rem; }
+    .status[data-visible="true"] { display: block; }
+    .summary { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 18px; }
+    .summary-card, .chart-panel, .export-card { border: 1px solid var(--border); border-radius: 18px; background: #fff; box-shadow: 0 5px 22px rgb(18 57 44 / 5%); }
+    .summary-card { min-height: 104px; padding: 17px 18px; }
+    .summary-label { margin: 0; color: var(--muted); font-size: .81rem; font-weight: 650; }
+    .summary-value { margin: 9px 0 0; color: #12392c; font-size: clamp(1.25rem, 5vw, 1.7rem); font-weight: 780; letter-spacing: -.035em; overflow-wrap: anywhere; }
+    .summary-hero { color: #fff; background: linear-gradient(135deg, #065f46, #047857); }
+    .summary-hero .summary-label { color: #d1fae5; text-transform: uppercase; letter-spacing: .04em; }
+    .summary-hero .summary-value { font-size: 1.75rem; color: #fff; }
+    .summary-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .summary-stats .summary-card { min-width: 0; background: #f8fbf9; padding: 14px; }
+    .summary-stats .summary-label { font-size: .75rem; }
+    .summary-stats .summary-value { font-size: clamp(1rem, 4vw, 1.35rem); }
+    .chart-panel { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 14px; padding: 18px; }
+    .chart-title { width: 100%; margin: 0; color: #253a31; font-size: .96rem; font-weight: 730; }
+    .split-bar { display: flex; width: 100%; height: 13px; overflow: hidden; border-radius: 999px; background: #edf2ef; }
+    .split-bar-principal { width: 0; background: var(--green); transition: width .2s ease; }
+    .split-bar-rent { width: 0; background: #79c7a3; transition: width .2s ease; }
+    .donut { width: 156px; height: 156px; flex: 0 0 auto; }
+    .donut-track, .donut-rent, .donut-principal { fill: none; stroke-width: 17; }
+    .donut-track { stroke: #edf2ef; }
+    .donut-rent { stroke: #79c7a3; transform: rotate(-90deg); transform-origin: 50% 50%; }
+    .donut-principal { stroke: var(--green); transform: rotate(-90deg); transform-origin: 50% 50%; }
+    .donut-center { fill: #fff; }
+    .donut-center-label { fill: #718078; font-size: 9px; text-anchor: middle; }
+    .donut-center-value { fill: #12392c; font-size: 12px; font-weight: 750; text-anchor: middle; }
+    .legend { display: grid; width: 100%; gap: 11px; }
+    .legend-item { display: flex; align-items: center; justify-content: space-between; gap: 14px; color: #536159; font-size: .84rem; }
+    .legend-label { display: inline-flex; align-items: center; gap: 8px; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); }
+    .legend-dot.rent { background: #79c7a3; }
+    .legend-amount { color: #253a31; font-weight: 700; text-align: right; }
+    .export-card { margin-top: 14px; padding: 18px; }
+    .export-title { margin: 0 0 12px; color: #253a31; font-size: .96rem; font-weight: 730; }
+    .export-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 40; display: none; align-items: center;
+      justify-content: center; padding: 20px; background: rgb(15 23 42 / 48%);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(100%, 380px); padding: 22px; border: 1px solid var(--border); border-radius: 18px;
+      background: #fff; box-shadow: 0 18px 40px rgb(0 0 0 / 18%);
+    }
+    .modal h2 { margin: 0 0 6px; color: #12392c; font-size: 1.1rem; }
+    .modal p { margin: 0 0 14px; color: var(--muted); font-size: .86rem; }
+    .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+    .schedule-section { display: none; }
+    @media (min-width: 560px) {
+      .app { padding-top: 42px; }
+      .card { padding: 24px; }
+      .summary { grid-template-columns: 1fr; }
+      .summary-stats .summary-card { padding: 17px 15px; }
+      .chart-panel { flex-direction: row; justify-content: center; gap: 28px; padding: 22px 28px; }
+      .chart-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+      .legend { width: min(100%, 310px); }
+    }
+    @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      body { min-width: 0; color: #111; background: #fff; font-size: 9pt; }
+      .splash, .modal-backdrop { display: none !important; }
+      .app { width: 100%; max-width: none; margin: 0; padding: 0; }
+      .hero, .card, .summary, .chart-panel, .export-card { display: none !important; }
+      .schedule-section { display: block !important; }
+      .print-heading { margin-bottom: 5mm; }
+      .print-heading h1 { margin: 0; color: #12392c; font-size: 19pt; }
+      .print-heading p { margin: 2mm 0 0; color: #4c5b53; }
+      .schedule-section h2 { margin: 0 0 3mm; color: #12392c; font-size: 12pt; }
+      .table-wrap { width: 100%; }
+      table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 7.2pt; }
+      thead { display: table-header-group; }
+      tr { break-inside: avoid; }
+      th, td { padding: 2mm 1mm; border: .3pt solid #bbc9c0; text-align: right; overflow-wrap: anywhere; }
+      th { color: #12392c; background: #e7f4ee !important; font-weight: 700; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      th:first-child, td:first-child { text-align: center; width: 7%; }
+      th:nth-child(2), td:nth-child(2) { text-align: center; width: 13%; }
+      th:nth-child(n+3), td:nth-child(n+3) { width: 16%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="splash" id="splash" role="dialog" aria-modal="true" aria-label="App introduction">
+    <div class="splash-card">
+      <span class="splash-tag">Creator &amp; Admin Note</span>
+      <h2>Apna Ghar Loan Calculator</h2>
+      <p class="splash-meta">Fixed Rental Rate: 5% / year · Max Term: 10 years.</p>
+      <div class="splash-author">
+        <strong>Created by Ali Raza</strong>
+        <span>Special Area Manager</span>
+      </div>
+      <button class="splash-btn" id="enter-app" type="button">Continue to Calculator</button>
+    </div>
+  </div>
+
+  <main class="app">
+    <header class="hero">
+      <p class="eyebrow">Housing finance</p>
+      <h1>Apna Ghar Loan Calculator</h1>
+      <p class="subtitle">Offline Housing Finance Calculator</p>
+    </header>
+
+    <section class="card" aria-label="Loan calculator inputs">
+      <div class="field">
+        <div class="field-head">
+          <label for="loan-amount">Loan Amount (PKR)</label>
+          <div class="unit-group">
+            <span class="rate-badge" title="Fixed rental rate">Fixed Rent: 5% / yr</span>
+            <span class="unit">PKR</span>
+          </div>
+        </div>
+        <input class="numeric" id="loan-amount" type="number" inputmode="numeric" min="100000" max="10000000" step="50000" value="1500000">
+        <input id="loan-range" type="range" min="100000" max="10000000" step="50000" value="1500000" aria-label="Loan amount slider">
+        <div class="limits"><span>100,000</span><span>10,000,000</span></div>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="payment-months">Payment Period</label>
+          <span class="unit-tag" id="years-label">10.0 years (max 120 mo)</span>
+        </div>
+        <input class="numeric" id="payment-months" type="number" inputmode="numeric" min="12" max="120" step="1" value="120">
+        <input id="months-range" type="range" min="12" max="120" step="1" value="120" aria-label="Payment period slider">
+        <div class="limits"><span>12 months</span><span>120 months</span></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="calculate" type="button">Calculate</button>
+        <button class="btn btn-outline" id="reset" type="button">Reset</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="summary" aria-label="Calculation summary">
+      <article class="summary-card summary-hero">
+        <p class="summary-label">Monthly Installment (PKR)</p>
+        <p class="summary-value" id="monthly-installment">—</p>
+      </article>
+      <div class="summary-stats">
+        <article class="summary-card">
+          <p class="summary-label">Total Rent / Profit (PKR)</p>
+          <p class="summary-value" id="total-rent">—</p>
+        </article>
+        <article class="summary-card">
+          <p class="summary-label">Total Payable (PKR)</p>
+          <p class="summary-value" id="total-payable">—</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="chart-panel" aria-label="Principal and rent split">
+      <h2 class="chart-title">Principal vs. Total Rent / Profit</h2>
+      <div class="split-bar" role="img" aria-label="Principal and rent share of total payable">
+        <span class="split-bar-principal" id="principal-bar"></span>
+        <span class="split-bar-rent" id="rent-bar"></span>
+      </div>
+      <svg class="donut" viewBox="0 0 120 120" role="img" aria-labelledby="chart-description">
+        <title id="chart-description">Principal and rent share of total payable</title>
+          <circle class="donut-track" cx="60" cy="60" r="46"></circle>
+          <circle class="donut-rent" id="rent-arc" cx="60" cy="60" r="46"></circle>
+          <circle class="donut-principal" id="principal-arc" cx="60" cy="60" r="46"></circle>
+          <circle class="donut-center" cx="60" cy="60" r="33"></circle>
+          <text class="donut-center-label" x="60" y="56">TOTAL</text>
+          <text class="donut-center-value" id="chart-total" x="60" y="69">—</text>
+      </svg>
+      <div class="legend">
+        <div class="legend-item">
+          <span class="legend-label"><span class="legend-dot"></span>Principal</span>
+          <span class="legend-amount" id="principal-legend">—</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-label"><span class="legend-dot rent"></span>Total Rent / Profit</span>
+          <span class="legend-amount" id="rent-legend">—</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="export-card" aria-label="Export schedule">
+      <h2 class="export-title">Download Schedule</h2>
+      <div class="export-actions">
+        <button class="btn btn-outline" id="open-pdf" type="button">Download PDF</button>
+        <button class="btn btn-outline" id="open-csv" type="button">Download CSV</button>
+      </div>
+    </section>
+
+    <section class="schedule-section" aria-label="Printable amortization schedule">
+      <div class="print-heading">
+        <h1>Apna Ghar Loan Calculator</h1>
+        <p>Created by Ali Raza · Special Area Manager</p>
+        <p>Offline Housing Finance Calculator · Full Amortization Schedule</p>
+        <p id="print-details"></p>
+      </div>
+      <h2>Monthly Schedule</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Month</th>
+            <th scope="col">Date</th>
+            <th scope="col">Opening Balance</th>
+            <th scope="col">Rent (5%)</th>
+            <th scope="col">Principal</th>
+            <th scope="col">Total Payment</th>
+            <th scope="col">Closing Balance</th>
+          </tr>
+        </thead>
+        <tbody id="schedule-body"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="date-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <h2 id="modal-title">Select Start Payment Date</h2>
+      <p>The repayment schedule will start from this date.</p>
+      <label class="unit" for="modal-date">Start Date</label>
+      <input class="numeric" id="modal-date" type="date" value="2027-01-05" required>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="modal-cancel" type="button">Cancel</button>
+        <button class="btn btn-primary" id="modal-confirm" type="button">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const FIXED_RATE = 5;
+      const DEFAULTS = { amount: 1500000, months: 120, date: "2027-01-05" };
+      const fmt = new Intl.NumberFormat("en-PK", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const format = (value) => fmt.format(value);
+      const loanInput = document.getElementById("loan-amount");
+      const loanRange = document.getElementById("loan-range");
+      const monthsInput = document.getElementById("payment-months");
+      const monthsRange = document.getElementById("months-range");
+      const yearsLabel = document.getElementById("years-label");
+      const status = document.getElementById("status");
+      const modal = document.getElementById("date-modal");
+      const modalDate = document.getElementById("modal-date");
+      const modalTitle = document.getElementById("modal-title");
+      let pendingExport = null;
+      let lastSchedule = [];
+
+      const splash = document.getElementById("splash");
+      document.getElementById("enter-app").addEventListener("click", () => {
+        splash.classList.add("is-hidden");
+      });
+      window.setTimeout(() => splash.classList.add("is-hidden"), 2200);
+
+      function monthlyPayment(amount, months) {
+        const rate = FIXED_RATE / 1200;
+        const growth = Math.pow(1 + rate, months);
+        return (amount * rate * growth) / (growth - 1);
+      }
+
+      function futureValue(rate, periods, payment, presentValue) {
+        const growth = Math.pow(1 + rate, periods);
+        return -(presentValue * growth + payment * ((growth - 1) / rate));
+      }
+
+      function scheduleDate(startDate, month) {
+        if (month === 1) return startDate;
+        const [year, monthNumber] = startDate.split("-").map(Number);
+        const date = new Date(Date.UTC(year, monthNumber - 1 + month - 1, 1));
+        return `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, "0")}-01`;
+      }
+
+      function buildSchedule(amount, months, startDate) {
+        const rate = FIXED_RATE / 1200;
+        const payment = monthlyPayment(amount, months);
+        let previousBalance = amount;
+        const rows = [];
+        for (let month = 1; month <= months + 1; month += 1) {
+          const rent = previousBalance * rate;
+          const balance = month === months + 1
+            ? 0
+            : Math.max(0, -futureValue(rate, month, -payment, amount));
+          const principal = month === months + 1 ? previousBalance : previousBalance - balance;
+          rows.push({
+            month,
+            date: scheduleDate(startDate, month),
+            opening: previousBalance,
+            rent,
+            principal,
+            total: principal + rent,
+            closing: balance
+          });
+          previousBalance = balance;
+        }
+        return { payment, rows };
+      }
+
+      function shortNumber(value) {
+        if (value >= 1000000) return `${(value / 1000000).toFixed(2)}m`;
+        if (value >= 1000) return `${(value / 1000).toFixed(0)}k`;
+        return value.toFixed(0);
+      }
+
+      function readInputs() {
+        const amount = Number(loanInput.value);
+        const months = Number(monthsInput.value);
+        const valid = loanInput.validity.valid && monthsInput.validity.valid
+          && Number.isFinite(amount) && amount >= 100000 && amount <= 10000000
+          && Number.isInteger(months) && months >= 12 && months <= 120;
+        if (!valid) {
+          status.textContent = "Please enter a Loan Amount (100,000–10,000,000) and Period (12–120 months) using the allowed steps.";
+          status.dataset.visible = "true";
+          return null;
+        }
+        status.textContent = "";
+        delete status.dataset.visible;
+        return { amount, months };
+      }
+
+      function renderSchedule(rows) {
+        const body = document.getElementById("schedule-body");
+        const fragment = document.createDocumentFragment();
+        rows.forEach((row) => {
+          const tr = document.createElement("tr");
+          [row.month, row.date, format(row.opening), format(row.rent), format(row.principal), format(row.total), format(row.closing)]
+            .forEach((value) => {
+              const td = document.createElement("td");
+              td.textContent = String(value);
+              tr.appendChild(td);
+            });
+          fragment.appendChild(tr);
+        });
+        body.replaceChildren(fragment);
+      }
+
+      function calculate(startDate = modalDate.value || DEFAULTS.date) {
+        const values = readInputs();
+        if (!values) return false;
+        yearsLabel.textContent = `${(values.months / 12).toFixed(1)} years (max 120 mo)`;
+        const { payment, rows } = buildSchedule(values.amount, values.months, startDate);
+        const totalRent = rows.reduce((sum, row) => sum + row.rent, 0);
+        const totalPayable = rows.reduce((sum, row) => sum + row.total, 0);
+        const totalPrincipal = rows.reduce((sum, row) => sum + row.principal, 0);
+
+        document.getElementById("monthly-installment").textContent = format(payment);
+        document.getElementById("total-rent").textContent = format(totalRent);
+        document.getElementById("total-payable").textContent = format(totalPayable);
+        document.getElementById("principal-legend").textContent = format(totalPrincipal);
+        document.getElementById("rent-legend").textContent = format(totalRent);
+        document.getElementById("chart-total").textContent = shortNumber(totalPayable);
+
+        const circumference = 2 * Math.PI * 46;
+        const rentShare = totalPayable === 0 ? 0 : totalRent / totalPayable;
+        const principalShare = totalPayable === 0 ? 1 : totalPrincipal / totalPayable;
+        document.getElementById("principal-bar").style.width = `${principalShare * 100}%`;
+        document.getElementById("rent-bar").style.width = `${rentShare * 100}%`;
+        const rentArc = document.getElementById("rent-arc");
+        rentArc.setAttribute("stroke-dasharray", `${circumference * rentShare} ${circumference}`);
+        rentArc.setAttribute("stroke-dashoffset", "0");
+        const principalArc = document.getElementById("principal-arc");
+        principalArc.setAttribute("stroke-dasharray", `${circumference * principalShare} ${circumference}`);
+        principalArc.setAttribute("stroke-dashoffset", `${-circumference * rentShare}`);
+
+        document.getElementById("print-details").textContent =
+          `Loan Amount: PKR ${format(values.amount)} · Fixed Rent: ${FIXED_RATE}%/yr · Period: ${values.months} months · Start Date: ${startDate}`;
+        lastSchedule = rows;
+        renderSchedule(rows);
+        return true;
+      }
+
+      function triggerDownload(content, filename, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function exportCSV(startDate) {
+        if (!calculate(startDate)) return;
+        const headers = ["Month", "Date", "Opening Balance (PKR)", "Rent 5% (PKR)", "Principal (PKR)", "Total Payment (PKR)", "Closing Balance (PKR)"];
+        const cell = (value) => `"${String(value).replaceAll('"', '""')}"`;
+        const lines = [headers.map(cell).join(",")];
+        lastSchedule.forEach((row) => {
+          lines.push([
+            row.month, row.date, row.opening.toFixed(2), row.rent.toFixed(2),
+            row.principal.toFixed(2), row.total.toFixed(2), row.closing.toFixed(2)
+          ].map(cell).join(","));
+        });
+        triggerDownload(`\uFEFF${lines.join("\r\n")}`, "apna-ghar-schedule.csv", "text/csv;charset=utf-8");
+      }
+
+      function exportPDF(startDate) {
+        if (calculate(startDate)) window.print();
+      }
+
+      function openExport(type) {
+        if (!readInputs()) return;
+        pendingExport = type;
+        modalTitle.textContent = `Start Date for ${type.toUpperCase()} Schedule`;
+        modalDate.value = DEFAULTS.date;
+        modal.classList.add("open");
+        modalDate.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove("open");
+        pendingExport = null;
+      }
+
+      loanInput.addEventListener("input", () => {
+        if (loanInput.validity.valid) loanRange.value = loanInput.value;
+        calculate();
+      });
+      loanRange.addEventListener("input", () => {
+        loanInput.value = loanRange.value;
+        calculate();
+      });
+      monthsInput.addEventListener("input", () => {
+        if (monthsInput.validity.valid) monthsRange.value = monthsInput.value;
+        calculate();
+      });
+      monthsRange.addEventListener("input", () => {
+        monthsInput.value = monthsRange.value;
+        calculate();
+      });
+      document.getElementById("calculate").addEventListener("click", () => calculate());
+      document.getElementById("reset").addEventListener("click", () => {
+        loanInput.value = DEFAULTS.amount;
+        loanRange.value = DEFAULTS.amount;
+        monthsInput.value = DEFAULTS.months;
+        monthsRange.value = DEFAULTS.months;
+        modalDate.value = DEFAULTS.date;
+        calculate(DEFAULTS.date);
+      });
+      document.getElementById("open-pdf").addEventListener("click", () => openExport("pdf"));
+      document.getElementById("open-csv").addEventListener("click", () => openExport("csv"));
+      document.getElementById("modal-cancel").addEventListener("click", closeModal);
+      document.getElementById("modal-confirm").addEventListener("click", () => {
+        if (!modalDate.validity.valid) {
+          modalDate.reportValidity();
+          return;
+        }
+        const startDate = modalDate.value;
+        const exportType = pendingExport;
+        closeModal();
+        if (exportType === "pdf") exportPDF(startDate);
+        if (exportType === "csv") exportCSV(startDate);
+      });
+      modal.addEventListener("click", (event) => {
+        if (event.target === modal) closeModal();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && modal.classList.contains("open")) closeModal();
+      });
+
+      calculate(DEFAULTS.date);
+    })();
+  </script>
+</body>
+</html>

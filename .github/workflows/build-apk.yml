@@ -27,15 +27,14 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Initialize Capacitor Android project
+      - name: Install dependencies and sync Capacitor
         run: |
-          npm init -y
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
-          mkdir -p www
-          cp index.html www/index.html
-          npx cap init "Apna Ghar Loan Calculator" "pk.akhuwat.apnagharcalculator" --web-dir www
-          npx cap add android
+          npm install --no-audit --no-fund
+          if [ ! -d android ]; then
+            npx cap add android
+          fi
           npx cap copy android
+          npm run cap:sync
 
       - name: Build debug APK
         working-directory: android

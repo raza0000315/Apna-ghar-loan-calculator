@@ -1,0 +1,26 @@
+{
+  "name": "apna-ghar-loan-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline Apna Ghar housing finance calculator for Android",
+  "scripts": {
+    "cap:sync": "cap sync android",
+    "postinstall": "node scripts/patch-capacitor-cli.js"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/core": "^6.2.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.4"
+  },
+  "overrides": {
+    "@capacitor/cli": {
+      "tar": "^8.2.1",
+      "rimraf": {
+        "glob": "^15.0.15",
+        "minimatch": "^11.0.27"
+      }
+    }
+  }
+}
