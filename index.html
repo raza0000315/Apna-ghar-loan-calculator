@@ -56,7 +56,6 @@
     .summary-card { min-height: 108px; padding: 17px 18px; }
     .summary-label { margin: 0; color: var(--muted); font-size: .81rem; font-weight: 650; }
     .summary-value { margin: 9px 0 0; color: #12392c; font-size: clamp(1.25rem, 5vw, 1.7rem); font-weight: 780; letter-spacing: -.035em; overflow-wrap: anywhere; }
-    .summary-note { margin: 5px 0 0; color: #6e7b74; font-size: .77rem; }
     .chart-panel { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 14px; padding: 18px; }
     .chart-title { width: 100%; margin: 0; color: #253a31; font-size: .96rem; font-weight: 730; }
     .donut { width: 156px; height: 156px; flex: 0 0 auto; }
@@ -172,7 +171,6 @@
       <article class="summary-card">
         <p class="summary-label">Total Rent / Profit (PKR)</p>
         <p class="summary-value" id="total-rent">—</p>
-        <p class="summary-note" id="rent-percent">— of total payable</p>
       </article>
       <article class="summary-card">
         <p class="summary-label">Total Payable (Loan + Total Rent)</p>
@@ -234,7 +232,6 @@
       "use strict";
 
       const DEFAULTS = { amount: 1500000, rate: 5, months: 120, date: "2027-01-05" };
-      const PERIODS = 120;
       const formatter = new Intl.NumberFormat("en-PK", { maximumFractionDigits: 2, minimumFractionDigits: 2 });
       const number = (value) => formatter.format(value);
       const controls = [
@@ -244,10 +241,10 @@
       ];
       let currentSchedule = [];
 
-      function monthlyPayment(amount, annualRate) {
+      function monthlyPayment(amount, annualRate, paymentMonths) {
         const rate = annualRate / 1200;
-        if (rate === 0) return amount / PERIODS;
-        const growth = Math.pow(1 + rate, PERIODS);
+        if (rate === 0) return amount / paymentMonths;
+        const growth = Math.pow(1 + rate, paymentMonths);
         return (amount * rate * growth) / (growth - 1);
       }
 
@@ -266,7 +263,7 @@
 
       function buildSchedule(amount, annualRate, paymentMonths, startDate) {
         const rate = annualRate / 1200;
-        const payment = monthlyPayment(amount, annualRate);
+        const payment = monthlyPayment(amount, annualRate, paymentMonths);
         let previousBalance = amount;
         const rows = [];
 
@@ -343,12 +340,9 @@
         const totalRent = result.rows.reduce((sum, row) => sum + row.rent, 0);
         const totalPayable = result.rows.reduce((sum, row) => sum + row.totalPayment, 0);
         const principal = result.rows.reduce((sum, row) => sum + row.principal, 0);
-        const total = principal + totalRent;
-        const rentPercent = total === 0 ? 0 : totalRent / total * 100;
 
         document.getElementById("monthly-installment").textContent = number(result.payment);
         document.getElementById("total-rent").textContent = number(totalRent);
-        document.getElementById("rent-percent").textContent = `${rentPercent.toFixed(2)}% of total payable`;
         document.getElementById("total-payable").textContent = number(totalPayable);
         document.getElementById("principal-legend").textContent = number(principal);
         document.getElementById("rent-legend").textContent = number(totalRent);
