@@ -359,12 +359,12 @@
         const payment = monthlyPayment(amount, months);
         let previousBalance = amount;
         const rows = [];
-        for (let month = 1; month <= months + 1; month += 1) {
+        for (let month = 1; month <= months; month += 1) {
           const rent = previousBalance * rate;
-          const balance = month === months + 1
+          const balance = month === months
             ? 0
             : Math.max(0, -futureValue(rate, month, -payment, amount));
-          const principal = month === months + 1 ? previousBalance : previousBalance - balance;
+          const principal = previousBalance - balance;
           rows.push({
             month,
             date: scheduleDate(startDate, month),
