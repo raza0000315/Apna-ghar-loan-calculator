@@ -33,6 +33,7 @@ jobs:
           if [ ! -d android ]; then
             npx cap add android
           fi
+          node scripts/prepare-android.js
           npx cap copy android
           npm run cap:sync
 

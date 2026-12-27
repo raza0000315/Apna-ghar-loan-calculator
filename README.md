@@ -4,7 +4,7 @@ An offline, single-file housing finance calculator packaged as an Android app wi
 
 ## Update the app
 
-Edit `www/index.html`; it is the Capacitor web app source. The page is self-contained and works offline.
+Edit `www/index.html`; it is the Capacitor web app source. The page is self-contained and works offline. In the app, edit loan values and press **Calculate** to apply them. **Download CSV** saves the schedule to Downloads, while **Download PDF** opens Android's print dialog; choose **Save as PDF** there.
 
 ## Build and download the Debug APK
 
