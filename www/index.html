@@ -145,9 +145,57 @@
     .modal p { margin: 0 0 14px; color: var(--muted); font-size: .86rem; }
     .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
     .schedule-section { display: none; }
+    .app { width: 100%; margin: 0; padding: 0 0 36px; }
+    .top-band { padding: 34px 18px 30px; color: #fff; background: linear-gradient(135deg, #064e3b, #087c68); }
+    .top-inner, .content { width: min(100%, 760px); margin: 0 auto; }
+    .top-band .hero { margin: 0 0 24px; }
+    .top-band .eyebrow { color: #a6ead9; }
+    .top-band .hero h1 { color: #fff; font-size: clamp(1.8rem, 7vw, 2.5rem); }
+    .top-band .subtitle { color: #d3f5e8; }
+    .context-list { display: grid; gap: 12px; }
+    .context-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 17px; border: 1px solid rgb(255 255 255 / 22%); border-radius: 17px; background: rgb(255 255 255 / 9%); }
+    .context-label { margin: 0 0 6px; color: #a6ead9; font-size: .77rem; font-weight: 800; letter-spacing: .13em; }
+    .context-value { margin: 0; color: #fff; font-size: 1.05rem; font-weight: 600; }
+    .context-change { min-height: 40px; padding: 8px 16px; border: 0; border-radius: 999px; color: #064e3b; background: #a4eee7; font-weight: 750; cursor: pointer; }
+    .content { padding: 22px 16px 36px; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin: 0 0 22px; padding: 5px; border-radius: 18px; background: #e8f0ed; }
+    .tab { min-height: 54px; padding: 9px 8px; border: 0; border-radius: 14px; color: #5d7068; background: transparent; font-weight: 750; cursor: pointer; }
+    .tab.active { color: #087b83; background: #fff; box-shadow: 0 3px 12px rgb(18 57 44 / 8%); }
+    .early-note { margin: 0 0 16px; padding: 13px 15px; border: 1px solid #dce7e1; border-radius: 12px; color: #536159; background: #f8fbf9; font-size: .88rem; }
+    .calculator-card { padding: 18px; border: 0; border-radius: 22px; background: #fff; box-shadow: none; }
+    .finance-grid, .other-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .finance-grid .field, .other-fields .field { min-width: 0; margin-bottom: 14px; }
+    .finance-grid .field-head, .other-fields .field-head { align-items: flex-end; min-height: 38px; }
+    .finance-grid label, .other-fields label { color: #30483f; font-size: .86rem; }
+    .calculator-card .numeric { min-height: 58px; border-color: #ccd9d4; border-radius: 15px; background: #fbfdfc; font-size: .98rem; }
+    .calculator-card .numeric::placeholder { color: #98aaa3; font-weight: 450; }
+    .field-help { margin: 7px 0 0; color: #84948d; font-size: .76rem; }
+    .loan-card { margin: 6px 0 16px; padding: 16px; border: 1px solid #dae3f0; border-radius: 20px; background: #f6f9ff; }
+    .loan-question { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; color: #23384e; font-weight: 750; }
+    .segmented { display: inline-grid; grid-auto-flow: column; gap: 3px; padding: 4px; border-radius: 15px; background: #e5ecf7; }
+    .segment { min-height: 40px; padding: 8px 13px; border: 0; border-radius: 12px; color: #3f526b; background: transparent; font-weight: 720; cursor: pointer; }
+    .segment.active { color: #fff; background: #1199a2; }
+    .loan-details[hidden] { display: none; }
+    .rate-note { display: inline-block; margin: 0 0 18px; padding: 10px 15px; border-radius: 999px; color: #a95116; background: #fff0e7; font-size: .9rem; }
+    .calculator-card .btn-row { margin-top: 4px; }
+    .calculator-card .btn-primary { min-height: 62px; border-radius: 18px; background: linear-gradient(110deg, #108b9c, #138966); font-size: 1.1rem; }
+    .results-area { margin-top: 20px; }
+    .dti-card { padding: 18px; border: 1px solid var(--border); border-radius: 18px; background: #f8fbf9; }
+    .dti-card .export-title { margin-bottom: 7px; }
+    .dti-card .dti-note { margin-bottom: 14px; }
+    .dti-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .dti-inputs .field { min-width: 0; margin: 0; }
+    .results-area .summary { margin-top: 14px; }
+    .results-area .chart-panel { margin-top: 14px; }
+    .export-card { box-shadow: none; }
+    .context-editor { display: none; margin-top: 10px; }
+    .context-editor.open { display: flex; gap: 8px; }
+    .context-editor input { min-width: 0; min-height: 40px; flex: 1; padding: 8px 10px; border: 1px solid #b9d7ce; border-radius: 10px; }
+    .context-editor button { border: 0; border-radius: 10px; padding: 8px 12px; color: #064e3b; background: #a4eee7; font-weight: 700; }
     @media (min-width: 560px) {
-      .app { padding-top: 42px; }
-      .card { padding: 24px; }
+      .top-band { padding: 42px 24px 34px; }
+      .content { padding: 28px 24px 40px; }
+      .calculator-card { padding: 24px; }
       .summary { grid-template-columns: 1fr; }
       .summary-stats .summary-card { padding: 17px 15px; }
       .chart-panel { flex-direction: row; justify-content: center; gap: 28px; padding: 22px 28px; }
@@ -158,8 +206,8 @@
       @page { size: A4 portrait; margin: 12mm; }
       body { min-width: 0; color: #111; background: #fff; font-size: 9pt; }
       .splash, .modal-backdrop { display: none !important; }
-      .app { width: 100%; max-width: none; margin: 0; padding: 0; }
-      .hero, .card, .summary, .chart-panel, .export-card { display: none !important; }
+      .app, .content { width: 100%; max-width: none; margin: 0; padding: 0; }
+      .top-band, .hero, .card, .tabs, .early-note, .summary, .chart-panel, .export-card { display: none !important; }
       .schedule-section { display: block !important; }
       .print-heading { margin-bottom: 5mm; }
       .print-heading h1 { margin: 0; color: #12392c; font-size: 19pt; }
@@ -182,7 +230,7 @@
     <div class="splash-card">
       <span class="splash-tag">Creator &amp; Admin Note</span>
       <h2>Apna Ghar Loan Calculator</h2>
-      <p class="splash-meta">Fixed Rental Rate: 5% / year · Fixed Term: 120 months.</p>
+      <p class="splash-meta">Fixed Rental Rate: 5% / year · Terms: 36–120 months.</p>
       <div class="splash-author">
         <strong>Created by Ali Raza</strong>
         <span>Special Area Manager</span>
@@ -192,78 +240,115 @@
   </div>
 
   <main class="app">
-    <header class="hero">
-      <p class="eyebrow">Housing finance</p>
-      <h1>Apna Ghar Loan Calculator</h1>
-      <p class="subtitle">Offline Housing Finance Calculator</p>
-    </header>
+    <section class="top-band">
+      <div class="top-inner">
+        <header class="hero">
+          <p class="eyebrow">Housing finance</p>
+          <h1>Installment Calculator</h1>
+          <p class="subtitle">Apna Ghar Loan Calculator</p>
+        </header>
+        <div class="context-list">
+          <article class="context-card">
+            <div>
+              <p class="context-label">PROVINCE</p>
+              <p class="context-value" id="province-value">Punjab</p>
+            </div>
+            <button class="context-change" id="province-change" type="button">Change</button>
+          </article>
+          <article class="context-card">
+            <div>
+              <p class="context-label">PROJECT</p>
+              <p class="context-value" id="project-value">Prime Minister Apna Ghar Program</p>
+              <div class="context-editor" id="project-editor">
+                <input id="project-input" type="text" value="Prime Minister Apna Ghar Program" aria-label="Project name">
+                <button id="project-save" type="button">Save</button>
+              </div>
+            </div>
+            <button class="context-change" id="project-change" type="button">Change</button>
+          </article>
+        </div>
+      </div>
+    </section>
 
-    <section class="card" aria-label="Loan calculator inputs">
-      <div class="field">
-        <div class="field-head">
-          <label for="loan-amount">Loan Amount (PKR)</label>
-          <div class="unit-group">
-            <span class="rate-badge" title="Fixed rental rate">Fixed Rent: 5% / yr</span>
-            <span class="unit">PKR</span>
+    <div class="content">
+      <nav class="tabs" aria-label="Calculator mode">
+        <button class="tab active" id="tab-calculate" type="button" aria-pressed="true">Calculate Installment</button>
+        <button class="tab" id="tab-settlement" type="button" aria-pressed="false">Early Settlement</button>
+      </nav>
+      <p class="early-note" id="early-note" hidden>Early Settlement calculations are not available in this version. Use Calculate Installment to estimate a new loan.</p>
+
+      <section class="card calculator-card" aria-label="Installment calculator inputs">
+        <div class="finance-grid">
+          <div class="field">
+            <div class="field-head">
+              <label for="loan-amount">Financing Amount (PKR)</label>
+            </div>
+            <input class="numeric" id="loan-amount" type="number" inputmode="numeric" min="0" max="5000000" step="50000" value="0" placeholder="Enter financing amount">
+            <p class="field-help">PKR 100,000–5,000,000 (or 0 to start)</p>
+          </div>
+          <div class="field">
+            <div class="field-head">
+              <label for="payment-months">Tenure</label>
+            </div>
+            <input class="numeric" id="payment-months" type="number" inputmode="numeric" min="36" max="120" step="1" value="120" placeholder="Enter tenure">
+            <p class="field-help">36–120 months</p>
           </div>
         </div>
-        <input class="numeric" id="loan-amount" type="number" inputmode="numeric" min="0" max="10000000" step="50000" value="0">
-        <div class="limits"><span>0</span><span>10,000,000</span></div>
-      </div>
 
-      <div class="field">
-        <div class="field-head">
-          <span class="unit">Payment Period</span>
-          <span class="rate-badge">Fixed</span>
-        </div>
-        <div class="fixed-term" aria-label="Fixed payment period: 120 months">120 months (10 years)</div>
-      </div>
+        <section class="loan-card" aria-label="Existing loan details">
+          <div class="loan-question">
+            <span>Is the client repaying another loan?</span>
+            <div class="segmented" role="group" aria-label="Existing loan">
+              <button class="segment active" id="other-loan-no" type="button" aria-pressed="true">No</button>
+              <button class="segment" id="other-loan-yes" type="button" aria-pressed="false">Yes</button>
+            </div>
+          </div>
+          <div class="loan-details" id="loan-details" hidden>
+            <div class="field-head">
+              <span class="unit">How is it repaid?</span>
+              <div class="segmented" role="group" aria-label="Existing loan repayment frequency">
+                <button class="segment active" id="frequency-monthly" type="button" aria-pressed="true">Monthly</button>
+                <button class="segment" id="frequency-six-monthly" type="button" aria-pressed="false">Every 6 months</button>
+              </div>
+            </div>
+            <div class="other-fields">
+              <div class="field">
+                <div class="field-head"><label for="existing-payment">Installment (PKR)</label></div>
+                <input class="numeric" id="existing-payment" type="number" inputmode="decimal" min="0" step="1" value="0" placeholder="Amount">
+              </div>
+              <div class="field">
+                <div class="field-head"><label for="existing-loan-amount">Total Loan Amount (PKR)</label></div>
+                <input class="numeric" id="existing-loan-amount" type="number" inputmode="decimal" min="0" step="1" value="0" placeholder="Amount">
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-head"><label for="monthly-income">Client Monthly Income (PKR)</label></div>
+            <input class="numeric" id="monthly-income" type="number" inputmode="decimal" min="0" step="1" value="0" placeholder="Enter monthly income">
+          </div>
+          <div class="dti-results" aria-live="polite">
+            <div class="dti-result">
+              <p class="dti-result-label">Debt Burden Ratio (maximum 50%)</p>
+              <p class="dti-result-value" id="dti-ratio">—</p>
+            </div>
+            <div class="dti-result">
+              <p class="dti-result-label">Minimum Required Monthly Income</p>
+              <p class="dti-result-value" id="minimum-income">—</p>
+            </div>
+          </div>
+          <p class="dti-status" id="dti-status" role="status"></p>
+        </section>
 
-      <div class="btn-row">
-        <button class="btn btn-primary" id="calculate" type="button">Calculate</button>
-        <button class="btn btn-outline" id="reset" type="button">Reset</button>
-      </div>
-      <p class="status" id="status" role="status" aria-live="polite"></p>
-    </section>
+        <p class="rate-note">Rate <strong>5%</strong> fixed · diminishing balance</p>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="calculate" type="button">Calculate</button>
+          <button class="btn btn-outline" id="reset" type="button">Reset</button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </section>
 
-    <section class="card" aria-label="Debt burden ratio inputs and results">
-      <h2 class="export-title">Debt Burden Ratio (DBR)</h2>
-      <p class="dti-note">Total monthly loan installments should not exceed 50% of monthly income. Six-month installments are divided by 6 for the monthly calculation.</p>
-      <div class="field">
-        <div class="field-head">
-          <label for="existing-payment">Existing Loan Installment (PKR)</label>
-        </div>
-        <input class="numeric" id="existing-payment" type="number" inputmode="decimal" min="0" step="1" value="0">
-      </div>
-      <div class="field">
-        <div class="field-head">
-          <label for="existing-frequency">Existing Installment Frequency</label>
-        </div>
-        <select class="select" id="existing-frequency">
-          <option value="monthly">Monthly</option>
-          <option value="six-monthly">Every 6 months</option>
-        </select>
-      </div>
-      <div class="field">
-        <div class="field-head">
-          <label for="monthly-income">Client Monthly Income (PKR)</label>
-        </div>
-        <input class="numeric" id="monthly-income" type="number" inputmode="decimal" min="0" step="1" value="0">
-      </div>
-      <div class="dti-results" aria-live="polite">
-        <div class="dti-result">
-          <p class="dti-result-label">Debt Burden Ratio (max 50%)</p>
-          <p class="dti-result-value" id="dti-ratio">—</p>
-        </div>
-        <div class="dti-result">
-          <p class="dti-result-label">Minimum Required Monthly Income</p>
-          <p class="dti-result-value" id="minimum-income">—</p>
-        </div>
-      </div>
-      <p class="dti-status" id="dti-status" role="status"></p>
-    </section>
-
-    <section class="summary" aria-label="Calculation summary">
+      <section class="results-area" aria-label="Calculation results">
+        <section class="summary" aria-label="Calculation summary">
       <article class="summary-card summary-hero">
         <p class="summary-label">Monthly Installment (PKR)</p>
         <p class="summary-value" id="monthly-installment">—</p>
@@ -278,9 +363,9 @@
           <p class="summary-value" id="total-payable">—</p>
         </article>
       </div>
-    </section>
+        </section>
 
-    <section class="chart-panel" aria-label="Principal and rent split">
+        <section class="chart-panel" aria-label="Principal and rent split">
       <h2 class="chart-title">Principal vs. Total Rent / Profit</h2>
       <div class="split-bar" role="img" aria-label="Principal and rent share of total payable">
         <span class="split-bar-principal" id="principal-bar"></span>
@@ -305,17 +390,18 @@
           <span class="legend-amount" id="rent-legend">—</span>
         </div>
       </div>
-    </section>
+        </section>
 
-    <section class="export-card" aria-label="Export schedule">
+        <section class="export-card" aria-label="Export schedule">
       <h2 class="export-title">Download Schedule</h2>
       <div class="export-actions">
         <button class="btn btn-outline" id="open-pdf" type="button">Download PDF</button>
         <button class="btn btn-outline" id="open-csv" type="button">Download CSV</button>
       </div>
-    </section>
+        </section>
+      </section>
 
-    <section class="schedule-section" aria-label="Printable amortization schedule">
+      <section class="schedule-section" aria-label="Printable amortization schedule">
       <div class="print-heading">
         <h1>Apna Ghar Loan Calculator</h1>
         <p>Created by Ali Raza · Special Area Manager</p>
@@ -337,8 +423,29 @@
         </thead>
         <tbody id="schedule-body"></tbody>
       </table>
-    </section>
+      </section>
+    </div>
   </main>
+
+  <div class="modal-backdrop" id="province-modal" role="dialog" aria-modal="true" aria-labelledby="province-modal-title">
+    <div class="modal">
+      <h2 id="province-modal-title">Select Province</h2>
+      <label class="unit" for="province-select">Province / Territory</label>
+      <select class="select" id="province-select">
+        <option>Punjab</option>
+        <option>Sindh</option>
+        <option>Khyber Pakhtunkhwa</option>
+        <option>Balochistan</option>
+        <option>Islamabad Capital Territory</option>
+        <option>Gilgit-Baltistan</option>
+        <option>Azad Jammu and Kashmir</option>
+      </select>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="province-cancel" type="button">Cancel</button>
+        <button class="btn btn-primary" id="province-confirm" type="button">Save</button>
+      </div>
+    </div>
+  </div>
 
   <div class="modal-backdrop" id="date-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal">
@@ -358,20 +465,25 @@
       "use strict";
 
       const FIXED_RATE = 5;
-      const FIXED_MONTHS = 120;
-      const DEFAULTS = { amount: 0, existingPayment: 0, frequency: "monthly", income: 0, date: "2027-01-05" };
+      const DEFAULTS = { amount: 0, months: 120, existingPayment: 0, existingLoanAmount: 0, frequency: "monthly", income: 0, date: "2027-01-05" };
       const fmt = new Intl.NumberFormat("en-PK", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       const format = (value) => fmt.format(value);
       const loanInput = document.getElementById("loan-amount");
+      const monthsInput = document.getElementById("payment-months");
       const existingPaymentInput = document.getElementById("existing-payment");
-      const existingFrequencyInput = document.getElementById("existing-frequency");
+      const existingLoanAmountInput = document.getElementById("existing-loan-amount");
       const incomeInput = document.getElementById("monthly-income");
       const status = document.getElementById("status");
       const modal = document.getElementById("date-modal");
       const modalDate = document.getElementById("modal-date");
       const modalTitle = document.getElementById("modal-title");
+      const provinceModal = document.getElementById("province-modal");
+      const provinceSelect = document.getElementById("province-select");
+      const loanDetails = document.getElementById("loan-details");
       let pendingExport = null;
       let lastSchedule = [];
+      let hasOtherLoan = false;
+      let existingFrequency = "monthly";
 
       const splash = document.getElementById("splash");
       document.getElementById("enter-app").addEventListener("click", () => {
@@ -430,14 +542,19 @@
 
       function readInputs() {
         const amount = Number(loanInput.value);
-        const existingPayment = Number(existingPaymentInput.value);
+        const months = Number(monthsInput.value);
+        const existingPayment = hasOtherLoan ? Number(existingPaymentInput.value) : 0;
+        const existingLoanAmount = hasOtherLoan ? Number(existingLoanAmountInput.value) : 0;
         const income = Number(incomeInput.value);
-        const valid = loanInput.validity.valid && existingPaymentInput.validity.valid && incomeInput.validity.valid
-          && Number.isFinite(amount) && amount >= 0 && amount <= 10000000
+        const valid = loanInput.validity.valid && monthsInput.validity.valid && incomeInput.validity.valid
+          && (!hasOtherLoan || (existingPaymentInput.validity.valid && existingLoanAmountInput.validity.valid))
+          && Number.isFinite(amount) && (amount === 0 || amount >= 100000) && amount <= 5000000
+          && Number.isInteger(months) && months >= 36 && months <= 120
           && Number.isFinite(existingPayment) && existingPayment >= 0
+          && Number.isFinite(existingLoanAmount) && existingLoanAmount >= 0
           && Number.isFinite(income) && income >= 0;
         if (!valid) {
-          status.textContent = "Enter a loan amount between 0 and 10,000,000 PKR, and valid non-negative installment and income amounts.";
+          status.textContent = "Enter PKR 0 or 100,000–5,000,000 for financing, a tenure of 36–120 months, and valid non-negative loan and income amounts.";
           status.dataset.visible = "true";
           status.dataset.kind = "error";
           return null;
@@ -445,7 +562,7 @@
         status.textContent = "";
         delete status.dataset.visible;
         delete status.dataset.kind;
-        return { amount, months: FIXED_MONTHS, existingPayment, frequency: existingFrequencyInput.value, income };
+        return { amount, months, existingPayment, existingLoanAmount, frequency: existingFrequency, income };
       }
 
       function renderSchedule(rows) {
@@ -511,7 +628,7 @@
         principalArc.setAttribute("stroke-dashoffset", `${-circumference * rentShare}`);
 
         document.getElementById("print-details").textContent =
-          `Loan Amount: PKR ${format(values.amount)} · Fixed Rent: ${FIXED_RATE}%/yr · Period: ${values.months} months · Start Date: ${startDate}`;
+          `Financing Amount: PKR ${format(values.amount)} · Fixed Rate: ${FIXED_RATE}%/yr · Tenure: ${values.months} months · Start Date: ${startDate}`;
         lastSchedule = rows;
         renderSchedule(rows);
         return true;
@@ -599,12 +716,78 @@
         pendingExport = null;
       }
 
+      function setOtherLoan(enabled) {
+        hasOtherLoan = enabled;
+        loanDetails.hidden = !enabled;
+        document.getElementById("other-loan-no").classList.toggle("active", !enabled);
+        document.getElementById("other-loan-no").setAttribute("aria-pressed", String(!enabled));
+        document.getElementById("other-loan-yes").classList.toggle("active", enabled);
+        document.getElementById("other-loan-yes").setAttribute("aria-pressed", String(enabled));
+      }
+
+      function setFrequency(frequency) {
+        existingFrequency = frequency;
+        const monthly = frequency === "monthly";
+        document.getElementById("frequency-monthly").classList.toggle("active", monthly);
+        document.getElementById("frequency-monthly").setAttribute("aria-pressed", String(monthly));
+        document.getElementById("frequency-six-monthly").classList.toggle("active", !monthly);
+        document.getElementById("frequency-six-monthly").setAttribute("aria-pressed", String(!monthly));
+      }
+
+      document.getElementById("province-change").addEventListener("click", () => {
+        provinceSelect.value = document.getElementById("province-value").textContent;
+        provinceModal.classList.add("open");
+      });
+      document.getElementById("province-cancel").addEventListener("click", () => provinceModal.classList.remove("open"));
+      document.getElementById("province-confirm").addEventListener("click", () => {
+        document.getElementById("province-value").textContent = provinceSelect.value;
+        provinceModal.classList.remove("open");
+      });
+      provinceModal.addEventListener("click", (event) => {
+        if (event.target === provinceModal) provinceModal.classList.remove("open");
+      });
+      document.getElementById("project-change").addEventListener("click", () => {
+        document.getElementById("project-editor").classList.toggle("open");
+        document.getElementById("project-input").value = document.getElementById("project-value").textContent;
+        document.getElementById("project-input").focus();
+      });
+      document.getElementById("project-save").addEventListener("click", () => {
+        const name = document.getElementById("project-input").value.trim();
+        if (!name) {
+          document.getElementById("project-input").focus();
+          return;
+        }
+        document.getElementById("project-value").textContent = name;
+        document.getElementById("project-editor").classList.remove("open");
+      });
+      document.getElementById("tab-calculate").addEventListener("click", () => {
+        document.getElementById("tab-calculate").classList.add("active");
+        document.getElementById("tab-calculate").setAttribute("aria-pressed", "true");
+        document.getElementById("tab-settlement").classList.remove("active");
+        document.getElementById("tab-settlement").setAttribute("aria-pressed", "false");
+        document.getElementById("early-note").hidden = true;
+      });
+      document.getElementById("tab-settlement").addEventListener("click", () => {
+        document.getElementById("tab-settlement").classList.add("active");
+        document.getElementById("tab-settlement").setAttribute("aria-pressed", "true");
+        document.getElementById("tab-calculate").classList.remove("active");
+        document.getElementById("tab-calculate").setAttribute("aria-pressed", "false");
+        document.getElementById("early-note").hidden = false;
+      });
+      document.getElementById("other-loan-no").addEventListener("click", () => setOtherLoan(false));
+      document.getElementById("other-loan-yes").addEventListener("click", () => setOtherLoan(true));
+      document.getElementById("frequency-monthly").addEventListener("click", () => setFrequency("monthly"));
+      document.getElementById("frequency-six-monthly").addEventListener("click", () => setFrequency("six-monthly"));
+
       document.getElementById("calculate").addEventListener("click", () => calculate());
       document.getElementById("reset").addEventListener("click", () => {
         loanInput.value = DEFAULTS.amount;
+        monthsInput.value = DEFAULTS.months;
         existingPaymentInput.value = DEFAULTS.existingPayment;
-        existingFrequencyInput.value = DEFAULTS.frequency;
+        existingLoanAmountInput.value = DEFAULTS.existingLoanAmount;
         incomeInput.value = DEFAULTS.income;
+        setOtherLoan(false);
+        setFrequency(DEFAULTS.frequency);
         modalDate.value = DEFAULTS.date;
         calculate(DEFAULTS.date);
       });
