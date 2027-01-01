@@ -72,9 +72,18 @@
       border-radius: 11px; outline: none; color: #18372b; background: #fff; font-size: 1rem; font-weight: 650;
     }
     .numeric:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgb(4 120 87 / 13%); }
-    input[type="range"] { display: block; width: 100%; height: 22px; margin: 10px 0 0; accent-color: var(--green); cursor: pointer; }
     input[type="date"] { color-scheme: light; }
     .limits { display: flex; justify-content: space-between; margin-top: 0; color: #748078; font-size: .72rem; }
+    .fixed-term { min-height: 48px; display: flex; align-items: center; padding: 11px 13px; border: 1px solid #cbd9d1; border-radius: 11px; color: #18372b; background: #f8fbf9; font-weight: 700; }
+    .select { width: 100%; min-height: 48px; padding: 11px 13px; border: 1px solid #cbd9d1; border-radius: 11px; color: #18372b; background: #fff; font: inherit; }
+    .dti-note { margin: 0 0 16px; color: var(--muted); font-size: .83rem; line-height: 1.45; }
+    .dti-results { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+    .dti-result { min-width: 0; padding: 13px; border: 1px solid var(--border); border-radius: 12px; background: #f8fbf9; }
+    .dti-result-label { margin: 0; color: var(--muted); font-size: .76rem; font-weight: 650; }
+    .dti-result-value { margin: 7px 0 0; color: #12392c; font-size: clamp(1rem, 4vw, 1.3rem); font-weight: 780; overflow-wrap: anywhere; }
+    .dti-status { margin: 12px 0 0; color: var(--muted); font-size: .84rem; }
+    .dti-status[data-kind="success"] { color: var(--green-dark); }
+    .dti-status[data-kind="error"] { color: #a12e2e; }
     .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
     .btn {
       display: inline-flex; min-height: 47px; align-items: center; justify-content: center; gap: 8px;
@@ -173,7 +182,7 @@
     <div class="splash-card">
       <span class="splash-tag">Creator &amp; Admin Note</span>
       <h2>Apna Ghar Loan Calculator</h2>
-      <p class="splash-meta">Fixed Rental Rate: 5% / year · Max Term: 10 years.</p>
+      <p class="splash-meta">Fixed Rental Rate: 5% / year · Fixed Term: 120 months.</p>
       <div class="splash-author">
         <strong>Created by Ali Raza</strong>
         <span>Special Area Manager</span>
@@ -198,19 +207,16 @@
             <span class="unit">PKR</span>
           </div>
         </div>
-        <input class="numeric" id="loan-amount" type="number" inputmode="numeric" min="100000" max="10000000" step="50000" value="1500000">
-        <input id="loan-range" type="range" min="100000" max="10000000" step="50000" value="1500000" aria-label="Loan amount slider">
-        <div class="limits"><span>100,000</span><span>10,000,000</span></div>
+        <input class="numeric" id="loan-amount" type="number" inputmode="numeric" min="0" max="10000000" step="50000" value="0">
+        <div class="limits"><span>0</span><span>10,000,000</span></div>
       </div>
 
       <div class="field">
         <div class="field-head">
-          <label for="payment-months">Payment Period</label>
-          <span class="unit-tag" id="years-label">10.0 years (max 120 mo)</span>
+          <span class="unit">Payment Period</span>
+          <span class="rate-badge">Fixed</span>
         </div>
-        <input class="numeric" id="payment-months" type="number" inputmode="numeric" min="12" max="120" step="1" value="120">
-        <input id="months-range" type="range" min="12" max="120" step="1" value="120" aria-label="Payment period slider">
-        <div class="limits"><span>12 months</span><span>120 months</span></div>
+        <div class="fixed-term" aria-label="Fixed payment period: 120 months">120 months (10 years)</div>
       </div>
 
       <div class="btn-row">
@@ -218,6 +224,43 @@
         <button class="btn btn-outline" id="reset" type="button">Reset</button>
       </div>
       <p class="status" id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card" aria-label="Debt burden ratio inputs and results">
+      <h2 class="export-title">Debt Burden Ratio (DBR)</h2>
+      <p class="dti-note">Total monthly loan installments should not exceed 50% of monthly income. Six-month installments are divided by 6 for the monthly calculation.</p>
+      <div class="field">
+        <div class="field-head">
+          <label for="existing-payment">Existing Loan Installment (PKR)</label>
+        </div>
+        <input class="numeric" id="existing-payment" type="number" inputmode="decimal" min="0" step="1" value="0">
+      </div>
+      <div class="field">
+        <div class="field-head">
+          <label for="existing-frequency">Existing Installment Frequency</label>
+        </div>
+        <select class="select" id="existing-frequency">
+          <option value="monthly">Monthly</option>
+          <option value="six-monthly">Every 6 months</option>
+        </select>
+      </div>
+      <div class="field">
+        <div class="field-head">
+          <label for="monthly-income">Client Monthly Income (PKR)</label>
+        </div>
+        <input class="numeric" id="monthly-income" type="number" inputmode="decimal" min="0" step="1" value="0">
+      </div>
+      <div class="dti-results" aria-live="polite">
+        <div class="dti-result">
+          <p class="dti-result-label">Debt Burden Ratio (max 50%)</p>
+          <p class="dti-result-value" id="dti-ratio">—</p>
+        </div>
+        <div class="dti-result">
+          <p class="dti-result-label">Minimum Required Monthly Income</p>
+          <p class="dti-result-value" id="minimum-income">—</p>
+        </div>
+      </div>
+      <p class="dti-status" id="dti-status" role="status"></p>
     </section>
 
     <section class="summary" aria-label="Calculation summary">
@@ -315,14 +358,14 @@
       "use strict";
 
       const FIXED_RATE = 5;
-      const DEFAULTS = { amount: 1500000, months: 120, date: "2027-01-05" };
+      const FIXED_MONTHS = 120;
+      const DEFAULTS = { amount: 0, existingPayment: 0, frequency: "monthly", income: 0, date: "2027-01-05" };
       const fmt = new Intl.NumberFormat("en-PK", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       const format = (value) => fmt.format(value);
       const loanInput = document.getElementById("loan-amount");
-      const loanRange = document.getElementById("loan-range");
-      const monthsInput = document.getElementById("payment-months");
-      const monthsRange = document.getElementById("months-range");
-      const yearsLabel = document.getElementById("years-label");
+      const existingPaymentInput = document.getElementById("existing-payment");
+      const existingFrequencyInput = document.getElementById("existing-frequency");
+      const incomeInput = document.getElementById("monthly-income");
       const status = document.getElementById("status");
       const modal = document.getElementById("date-modal");
       const modalDate = document.getElementById("modal-date");
@@ -387,12 +430,14 @@
 
       function readInputs() {
         const amount = Number(loanInput.value);
-        const months = Number(monthsInput.value);
-        const valid = loanInput.validity.valid && monthsInput.validity.valid
-          && Number.isFinite(amount) && amount >= 100000 && amount <= 10000000
-          && Number.isInteger(months) && months >= 12 && months <= 120;
+        const existingPayment = Number(existingPaymentInput.value);
+        const income = Number(incomeInput.value);
+        const valid = loanInput.validity.valid && existingPaymentInput.validity.valid && incomeInput.validity.valid
+          && Number.isFinite(amount) && amount >= 0 && amount <= 10000000
+          && Number.isFinite(existingPayment) && existingPayment >= 0
+          && Number.isFinite(income) && income >= 0;
         if (!valid) {
-          status.textContent = "Please enter a Loan Amount (100,000–10,000,000) and Period (12–120 months) using the allowed steps.";
+          status.textContent = "Enter a loan amount between 0 and 10,000,000 PKR, and valid non-negative installment and income amounts.";
           status.dataset.visible = "true";
           status.dataset.kind = "error";
           return null;
@@ -400,7 +445,7 @@
         status.textContent = "";
         delete status.dataset.visible;
         delete status.dataset.kind;
-        return { amount, months };
+        return { amount, months: FIXED_MONTHS, existingPayment, frequency: existingFrequencyInput.value, income };
       }
 
       function renderSchedule(rows) {
@@ -422,7 +467,6 @@
       function calculate(startDate = modalDate.value || DEFAULTS.date) {
         const values = readInputs();
         if (!values) return false;
-        yearsLabel.textContent = `${(values.months / 12).toFixed(1)} years (max 120 mo)`;
         const { payment, rows } = buildSchedule(values.amount, values.months, startDate);
         const totalRent = rows.reduce((sum, row) => sum + row.rent, 0);
         const totalPayable = rows.reduce((sum, row) => sum + row.total, 0);
@@ -431,6 +475,25 @@
         document.getElementById("monthly-installment").textContent = format(payment);
         document.getElementById("total-rent").textContent = format(totalRent);
         document.getElementById("total-payable").textContent = format(totalPayable);
+        const existingMonthlyPayment = values.frequency === "six-monthly"
+          ? values.existingPayment / 6
+          : values.existingPayment;
+        const totalMonthlyObligations = existingMonthlyPayment + payment;
+        const minimumIncome = totalMonthlyObligations / 0.5;
+        const ratio = values.income > 0 ? (totalMonthlyObligations / values.income) * 100 : null;
+        document.getElementById("dti-ratio").textContent = ratio === null ? "Enter income" : `${ratio.toFixed(2)}%`;
+        document.getElementById("minimum-income").textContent = format(minimumIncome);
+        const dtiStatus = document.getElementById("dti-status");
+        if (ratio === null) {
+          dtiStatus.textContent = "Enter the client's monthly income to calculate the current ratio.";
+          dtiStatus.dataset.kind = "";
+        } else if (ratio <= 50) {
+          dtiStatus.textContent = "Within the 50% debt burden limit.";
+          dtiStatus.dataset.kind = "success";
+        } else {
+          dtiStatus.textContent = "Above the 50% debt burden limit.";
+          dtiStatus.dataset.kind = "error";
+        }
         document.getElementById("principal-legend").textContent = format(totalPrincipal);
         document.getElementById("rent-legend").textContent = format(totalRent);
         document.getElementById("chart-total").textContent = shortNumber(totalPayable);
@@ -536,24 +599,12 @@
         pendingExport = null;
       }
 
-      loanInput.addEventListener("input", () => {
-        if (loanInput.validity.valid) loanRange.value = loanInput.value;
-      });
-      loanRange.addEventListener("input", () => {
-        loanInput.value = loanRange.value;
-      });
-      monthsInput.addEventListener("input", () => {
-        if (monthsInput.validity.valid) monthsRange.value = monthsInput.value;
-      });
-      monthsRange.addEventListener("input", () => {
-        monthsInput.value = monthsRange.value;
-      });
       document.getElementById("calculate").addEventListener("click", () => calculate());
       document.getElementById("reset").addEventListener("click", () => {
         loanInput.value = DEFAULTS.amount;
-        loanRange.value = DEFAULTS.amount;
-        monthsInput.value = DEFAULTS.months;
-        monthsRange.value = DEFAULTS.months;
+        existingPaymentInput.value = DEFAULTS.existingPayment;
+        existingFrequencyInput.value = DEFAULTS.frequency;
+        incomeInput.value = DEFAULTS.income;
         modalDate.value = DEFAULTS.date;
         calculate(DEFAULTS.date);
       });
